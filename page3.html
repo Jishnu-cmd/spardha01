@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Launch Mission - Code to Save the Galaxy</title>
+    <meta name="description" content="Ready to launch your galactic coding mission? Begin your quest to save the universe with your coding skills.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --space-navy: #0a1128;
+            --cosmic-indigo: #1a1b3e;
+            --deep-purple: #2d1b4e;
+            --electric-cyan: #00ffff;
+            --neon-magenta: #ff00ff;
+            --plasma-blue: #0080ff;
+            --stellar-silver: #c0c0c0;
+            --void-black: #000000;
+            --solar-gold: #ffd700;
+            --nebula-pink: #ff69b4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Exo', sans-serif;
+            background: radial-gradient(ellipse at center, 
+                var(--deep-purple) 0%, 
+                var(--space-navy) 30%, 
+                var(--cosmic-indigo) 60%, 
+                var(--void-black) 100%);
+            color: white;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Cosmic Nebula Background */
+        .nebula-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(255, 0, 255, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(0, 255, 255, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 40% 40%, rgba(128, 0, 255, 0.2) 0%, transparent 50%);
+            animation: nebulaFloat 15s ease-in-out infinite alternate;
+            z-index: -2;
+        }
+
+        @keyframes nebulaFloat {
+            0% { transform: scale(1) rotate(0deg); }
+            100% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        /* Animated Stars */
+        .star-field {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: shootingStarMove 3s linear infinite;
+        }
+
+        @keyframes shootingStarMove {
+            0% {
+                transform: translateX(-100px) translateY(100px);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateX(100vw) translateY(-100px);
+                opacity: 0;
+            }
+        }
+
+        /* Orbiting Satellites */
+        .satellite-system {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            z-index: -1;
+        }
+
+        .orbit {
+            position: absolute;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 50%;
+            animation: orbitRotate 20s linear infinite;
+        }
+
+        .orbit.orbit1 {
+            width: 300px;
+            height: 300px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .orbit.orbit2 {
+            width: 500px;
+            height: 500px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-duration: 30s;
+            animation-direction: reverse;
+        }
+
+        .orbit.orbit3 {
+            width: 700px;
+            height: 700px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-duration: 45s;
+        }
+
+        .satellite {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--electric-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--electric-cyan);
+            animation: satellitePulse 2s ease-in-out infinite alternate;
+        }
+
+        .satellite.sat1 {
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .satellite.sat2 {
+            top: 50%;
+            right: -6px;
+            transform: translateY(-50%);
+            background: var(--neon-magenta);
+            box-shadow: 0 0 15px var(--neon-magenta);
+        }
+
+        .satellite.sat3 {
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--solar-gold);
+            box-shadow: 0 0 15px var(--solar-gold);
+        }
+
+        @keyframes orbitRotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes satellitePulse {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.3); }
+        }
+
+        /* Rotating Ring Around Button */
+        .button-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 400px;
+            height: 400px;
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            border-top: 2px solid var(--electric-cyan);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: ringRotate 4s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes ringRotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Main Content Container */
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            animation: containerAppear 2s ease-out;
+        }
+
+        @keyframes containerAppear {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Main Launch Button */
+        .launch-button {
+            background: linear-gradient(135deg, 
+                var(--electric-cyan) 0%, 
+                var(--plasma-blue) 50%, 
+                var(--neon-magenta) 100%);
+            border: none;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            font-weight: 900;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 
+                0 0 50px rgba(0, 255, 255, 0.5),
+                0 0 100px rgba(255, 0, 255, 0.3),
+                inset 0 0 50px rgba(255, 255, 255, 0.1);
+            animation: buttonPulse 3s ease-in-out infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .launch-button:hover {
+            transform: scale(1.1);
+            box-shadow: 
+                0 0 80px rgba(0, 255, 255, 0.8),
+                0 0 150px rgba(255, 0, 255, 0.5),
+                inset 0 0 80px rgba(255, 255, 255, 0.2);
+        }
+
+        .launch-button:active {
+            transform: scale(1.05);
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% { 
+                box-shadow: 
+                    0 0 50px rgba(0, 255, 255, 0.5),
+                    0 0 100px rgba(255, 0, 255, 0.3),
+                    inset 0 0 50px rgba(255, 255, 255, 0.1);
+            }
+            50% { 
+                box-shadow: 
+                    0 0 80px rgba(0, 255, 255, 0.8),
+                    0 0 150px rgba(255, 0, 255, 0.5),
+                    inset 0 0 80px rgba(255, 255, 255, 0.2);
+            }
+        }
+
+        .launch-icon {
+            font-size: 4rem;
+            animation: rocketFloat 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes rocketFloat {
+            0% { transform: translateY(0) rotate(-10deg); }
+            100% { transform: translateY(-10px) rotate(10deg); }
+        }
+
+        .launch-text {
+            font-size: 1.5rem;
+            line-height: 1.2;
+        }
+
+        /* Flare Effects */
+        .flare {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--solar-gold);
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--solar-gold);
+            animation: flareMove 4s ease-in-out infinite;
+        }
+
+        .flare.flare1 {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .flare.flare2 {
+            top: 70%;
+            right: 15%;
+            animation-delay: 1s;
+        }
+
+        .flare.flare3 {
+            bottom: 30%;
+            left: 20%;
+            animation-delay: 2s;
+        }
+
+        @keyframes flareMove {
+            0%, 100% { 
+                opacity: 0;
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 1;
+                transform: scale(2);
+            }
+        }
+
+        /* Connection Status */
+        .connection-status {
+            position: absolute;
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 25px;
+            padding: 1rem 2rem;
+            font-family: 'Orbitron', monospace;
+            font-size: 0.9rem;
+            color: var(--electric-cyan);
+            animation: statusBlink 2s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        @keyframes statusBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--electric-cyan);
+            border-radius: 50%;
+            margin-right: 0.5rem;
+            animation: statusPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes statusPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.5); }
+        }
+
+        /* Launch Confirmation Modal */
+        .launch-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: modalFadeIn 0.5s ease-out;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, var(--space-navy), var(--cosmic-indigo));
+            border: 2px solid var(--electric-cyan);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            max-width: 500px;
+            animation: modalSlideIn 0.5s ease-out;
+        }
+
+        .modal-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--electric-cyan);
+            margin-bottom: 2rem;
+            text-shadow: 0 0 20px var(--electric-cyan);
+        }
+
+        .modal-message {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: var(--stellar-silver);
+            margin-bottom: 2rem;
+        }
+
+        .countdown-display {
+            font-family: 'Orbitron', monospace;
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--neon-magenta);
+            text-shadow: 0 0 30px var(--neon-magenta);
+            animation: countdownPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes modalSlideIn {
+            from { transform: scale(0.8) translateY(50px); }
+            to { transform: scale(1) translateY(0); }
+        }
+
+        @keyframes countdownPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .launch-button {
+                width: 250px;
+                height: 250px;
+                font-size: 1.5rem;
+            }
+
+            .launch-icon {
+                font-size: 3rem;
+            }
+
+            .launch-text {
+                font-size: 1.2rem;
+            }
+
+            .button-ring {
+                width: 320px;
+                height: 320px;
+            }
+
+            .satellite-system {
+                display: none;
+            }
+
+            .modal-content {
+                margin: 1rem;
+                padding: 2rem;
+            }
+
+            .modal-title {
+                font-size: 1.5rem;
+            }
+
+            .countdown-display {
+                font-size: 3rem;
+            }
+        }
+
+        /* Particle Burst Effect */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--electric-cyan);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particleBurst 2s ease-out forwards;
+        }
+
+        @keyframes particleBurst {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(0);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cosmic Nebula Background -->
+    <div class="nebula-bg"></div>
+    
+    <!-- Animated Star Field -->
+    <div class="star-field" id="starField"></div>
+    
+    <!-- Satellite Orbital System -->
+    <div class="satellite-system">
+        <div class="orbit orbit1">
+            <div class="satellite sat1"></div>
+        </div>
+        <div class="orbit orbit2">
+            <div class="satellite sat2"></div>
+        </div>
+        <div class="orbit orbit3">
+            <div class="satellite sat3"></div>
+        </div>
+    </div>
+    
+    <!-- Flare Effects -->
+    <div class="flare flare1"></div>
+    <div class="flare flare2"></div>
+    <div class="flare flare3"></div>
+    
+    <!-- Rotating Ring -->
+    <div class="button-ring"></div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <button id="launchButton" class="launch-button">
+            <i class="fas fa-rocket launch-icon"></i>
+            <span class="launch-text">Launch<br>Mission</span>
+        </button>
+    </div>
+    
+    <!-- Connection Status -->
+    <div class="connection-status">
+        <span class="status-indicator"></span>
+        Linking to StarCore AI...
+    </div>
+    
+    <!-- Launch Confirmation Modal -->
+    <div id="launchModal" class="launch-modal">
+        <div class="modal-content">
+            <h2 class="modal-title">
+                <i class="fas fa-space-shuttle"></i>
+                Mission Launching
+            </h2>
+            <p class="modal-message">
+                Initiating quantum tunnel to HackerEarth platform...<br>
+                <strong>Good luck, Guardian of Code!</strong>
+            </p>
+            <div id="countdownDisplay" class="countdown-display">3</div>
+        </div>
+    </div>
+
+    <script>
+        // Create animated star field
+        function createStarField() {
+            const starField = document.getElementById('starField');
+            const starCount = 100;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.style.cssText = `
+                    position: absolute;
+                    width: ${Math.random() * 3 + 1}px;
+                    height: ${Math.random() * 3 + 1}px;
+                    background: white;
+                    border-radius: 50%;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    opacity: ${Math.random() * 0.8 + 0.2};
+                    animation: twinkle ${Math.random() * 3 + 2}s ease-in-out infinite alternate;
+                `;
+                starField.appendChild(star);
+            }
+        }
+
+        // Create shooting stars periodically
+        function createShootingStar() {
+            const starField = document.getElementById('starField');
+            const shootingStar = document.createElement('div');
+            shootingStar.className = 'shooting-star';
+            
+            shootingStar.style.left = Math.random() * 50 + '%';
+            shootingStar.style.top = Math.random() * 50 + 50 + '%';
+            shootingStar.style.animationDelay = Math.random() * 2 + 's';
+            
+            starField.appendChild(shootingStar);
+            
+            // Remove shooting star after animation
+            setTimeout(() => {
+                if (shootingStar.parentNode) {
+                    shootingStar.parentNode.removeChild(shootingStar);
+                }
+            }, 3000);
+        }
+
+        // Create particle burst effect
+        function createParticleBurst(x, y) {
+            const particleCount = 12;
+            const colors = ['#00ffff', '#ff00ff', '#0080ff', '#ffd700'];
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                
+                const angle = (Math.PI * 2 * i) / particleCount;
+                const velocity = Math.random() * 100 + 50;
+                const finalX = x + Math.cos(angle) * velocity;
+                const finalY = y + Math.sin(angle) * velocity;
+                
+                particle.style.setProperty('--final-x', finalX + 'px');
+                particle.style.setProperty('--final-y', finalY + 'px');
+                
+                // Update animation with custom properties
+                particle.style.animation = `particleBurst 1s ease-out forwards`;
+                particle.addEventListener('animationend', () => {
+                    particle.remove();
+                });
+                
+                document.body.appendChild(particle);
+                
+                // Animate to final position
+                setTimeout(() => {
+                    particle.style.left = finalX + 'px';
+                    particle.style.top = finalY + 'px';
+                }, 10);
+            }
+        }
+
+        // Handle launch button click
+        function handleLaunchClick() {
+            const button = document.getElementById('launchButton');
+            const modal = document.getElementById('launchModal');
+            const countdownDisplay = document.getElementById('countdownDisplay');
+            
+            // Create particle burst effect
+            const rect = button.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            createParticleBurst(centerX, centerY);
+            
+            // Show modal
+            modal.style.display = 'flex';
+            
+            // Start countdown
+            let countdown = 3;
+            const countdownInterval = setInterval(() => {
+                countdown--;
+                countdownDisplay.textContent = countdown;
+                
+                if (countdown <= 0) {
+                    clearInterval(countdownInterval);
+                    
+                    // Redirect to HackerEarth (replace with actual contest URL)
+                    window.open('https://p.hck.re/Mt92', '_blank');
+                    
+                    // Show success message
+                    countdownDisplay.textContent = '🚀';
+                    countdownDisplay.style.fontSize = '6rem';
+                    
+                    // Optional: Close modal and return to page after delay
+                    setTimeout(() => {
+                        modal.style.display = 'none';
+                        // You could redirect back to page 1 or show a completion message
+                    }, 2000);
+                }
+            }, 1000);
+        }
+
+        // Add twinkling effect to stars
+        const twinkleStyle = document.createElement('style');
+        twinkleStyle.textContent = `
+            @keyframes twinkle {
+                0% { opacity: 0.2; transform: scale(1); }
+                100% { opacity: 1; transform: scale(1.3); }
+            }
+        `;
+        document.head.appendChild(twinkleStyle);
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', function() {
+            createStarField();
+            
+            // Create shooting stars periodically
+            setInterval(createShootingStar, 4000);
+            
+            // Setup launch button
+            document.getElementById('launchButton').addEventListener('click', handleLaunchClick);
+            
+            // Update connection status after delay
+            setTimeout(() => {
+                const status = document.querySelector('.connection-status');
+                status.innerHTML = '<span class="status-indicator"></span>Connection Established - Ready for Launch';
+                status.style.color = '#00ff00';
+            }, 3000);
+        });
+
+        // Add mouse interaction for enhanced experience
+        document.addEventListener('mousemove', function(e) {
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            // Subtle parallax effect for nebula
+            const nebula = document.querySelector('.nebula-bg');
+            nebula.style.transform = `translate(${(mouseX - 0.5) * 20}px, ${(mouseY - 0.5) * 20}px) scale(1.1)`;
+        });
+
+        // Keyboard shortcut for launch (Enter or Space)
+        document.addEventListener('keydown', function(e) {
+            if (e.code === 'Enter' || e.code === 'Space') {
+                e.preventDefault();
+                handleLaunchClick();
+            }
+        });
+
+        // Optional: Add cosmic ambient sound effect
+        function playLaunchSound() {
+            // This would play a rocket launch sound effect
+            // You can add an audio element here if desired
+            try {
+                const audio = new Audio();
+                // audio.src = 'launch-sound.mp3';
+                // audio.play();
+            } catch (e) {
+                // Ignore if no audio file available
+            }
+        }
+    </script>
+</body>
+</html>

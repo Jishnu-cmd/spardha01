@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Briefing - Code to Save the Galaxy</title>
+    <meta name="description"
+        content="Welcome to your galactic mission briefing. Learn about the StarCore AI crisis and prepare for your coding challenges.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --space-navy: #0a1128;
+            --cosmic-indigo: #1a1b3e;
+            --deep-purple: #2d1b4e;
+            --electric-cyan: #00ffff;
+            --neon-magenta: #ff00ff;
+            --plasma-blue: #0080ff;
+            --stellar-silver: #c0c0c0;
+            --void-black: #000000;
+            --danger-red: #ff3333;
+            --warning-amber: #ffaa00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Exo', sans-serif;
+            background: linear-gradient(135deg, var(--void-black) 0%, var(--space-navy) 50%, var(--cosmic-indigo) 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Parallax Star Background */
+        .parallax-stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .star-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .star-layer.layer1 {
+            animation: parallaxMove1 20s linear infinite;
+        }
+
+        .star-layer.layer2 {
+            animation: parallaxMove2 30s linear infinite;
+        }
+
+        .star-layer.layer3 {
+            animation: parallaxMove3 40s linear infinite;
+        }
+
+        @keyframes parallaxMove1 {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-100px);
+            }
+        }
+
+        @keyframes parallaxMove2 {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50px);
+            }
+        }
+
+        @keyframes parallaxMove3 {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-25px);
+            }
+        }
+
+        /* Orbital Elements */
+        .orbital-system {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            z-index: -1;
+        }
+
+        .orbit-ring {
+            position: absolute;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 50%;
+            animation: orbitRotate 30s linear infinite;
+        }
+
+        .orbit-ring.ring1 {
+            width: 200px;
+            height: 200px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .orbit-ring.ring2 {
+            width: 350px;
+            height: 350px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-duration: 45s;
+        }
+
+        .satellite {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--electric-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--electric-cyan);
+        }
+
+        .satellite.sat1 {
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .satellite.sat2 {
+            top: 50%;
+            right: -4px;
+            transform: translateY(-50%);
+        }
+
+        @keyframes orbitRotate {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .greeting {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: var(--electric-cyan);
+            text-shadow: 0 0 20px var(--electric-cyan);
+            margin-bottom: 1rem;
+            animation: typing 3s steps(30) 1s both;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid var(--electric-cyan);
+        }
+
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Story Section */
+        .story-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 0, 255, 0.3);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            animation: slideInLeft 1s ease-out 0.5s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 0, 255, 0.1), transparent);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
+        }
+
+        .alert-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            color: var(--danger-red);
+            font-size: 1.5rem;
+        }
+
+        .alert-icon {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.7;
+                transform: scale(1.1);
+            }
+        }
+
+        .story-text {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--stellar-silver);
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight {
+            color: var(--electric-cyan);
+            font-weight: 600;
+            text-shadow: 0 0 5px var(--electric-cyan);
+        }
+
+        .danger {
+            color: var(--danger-red);
+            font-weight: 700;
+            text-shadow: 0 0 5px var(--danger-red);
+        }
+
+        /* Instructions Section */
+        .instructions-section {
+            background: rgba(0, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            animation: slideInRight 1s ease-out 1s both;
+        }
+
+        .instructions-header {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--electric-cyan);
+            text-shadow: 0 0 10px var(--electric-cyan);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mission-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .mission-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            border-left: 4px solid var(--electric-cyan);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out;
+            animation-delay: calc(var(--item-index) * 0.2s);
+        }
+
+        .mission-item:hover {
+            background: rgba(0, 255, 255, 0.1);
+            transform: translateX(10px);
+        }
+
+        .mission-icon {
+            color: var(--electric-cyan);
+            font-size: 1.25rem;
+            margin-top: 0.25rem;
+        }
+
+        .mission-text {
+            flex: 1;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .mission-detail {
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .mission-description {
+            color: var(--stellar-silver);
+            font-size: 0.95rem;
+        }
+
+        /* Registration Form Styles */
+        .registration-content {
+            position: relative;
+        }
+
+        .form-container {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 1rem;
+            margin: 2rem 0;
+            border: 2px solid rgba(0, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .form-container:hover {
+            border-color: rgba(0, 255, 255, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.1);
+        }
+
+        .registration-form {
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            min-height: 600px;
+        }
+
+        .form-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            color: var(--stellar-silver);
+            background: rgba(0, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--electric-cyan);
+            margin-top: 1rem;
+        }
+
+        .form-note i {
+            color: var(--electric-cyan);
+        }
+
+        /* Next Button Section */
+        .button-section {
+            text-align: center;
+            animation: fadeIn 1s ease-out 2s both;
+        }
+
+        .launch-button {
+            background: linear-gradient(45deg, var(--neon-magenta), var(--plasma-blue));
+            border: none;
+            padding: 1.25rem 3rem;
+            font-family: 'Orbitron', monospace;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 30px rgba(255, 0, 255, 0.3);
+        }
+
+        .launch-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 0, 255, 0.5);
+        }
+
+        .launch-button:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .launch-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .launch-button:hover::before {
+            left: 100%;
+        }
+
+        /* Blinking Beacon */
+        .beacon {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--electric-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--electric-cyan);
+            animation: beacon 2s ease-in-out infinite;
+        }
+
+        .beacon.beacon1 {
+            top: 10%;
+            right: 10%;
+        }
+
+        .beacon.beacon2 {
+            bottom: 20%;
+            left: 10%;
+        }
+
+        @keyframes beacon {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.3;
+                transform: scale(1.5);
+            }
+        }
+
+        /* Animations */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .story-section,
+            .instructions-section {
+                padding: 1.5rem;
+            }
+
+            .greeting {
+                font-size: 2rem;
+                white-space: normal;
+                border-right: none;
+                animation: fadeInUp 1s ease-out;
+            }
+
+            .mission-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+
+            .orbital-system {
+                display: none;
+            }
+
+            .launch-button {
+                font-size: 1.1rem;
+                padding: 1rem 2rem;
+            }
+
+            .registration-form {
+                height: 500px;
+            }
+
+            .form-container {
+                padding: 0.5rem;
+                margin: 1rem 0;
+            }
+
+            .form-note {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Loading state */
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--electric-cyan);
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            border-top: 2px solid var(--electric-cyan);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Parallax Stars Background -->
+    <div class="parallax-stars">
+        <div class="star-layer layer1" id="starLayer1"></div>
+        <div class="star-layer layer2" id="starLayer2"></div>
+        <div class="star-layer layer3" id="starLayer3"></div>
+    </div>
+
+    <!-- Orbital System -->
+    <div class="orbital-system">
+        <div class="orbit-ring ring1">
+            <div class="satellite sat1"></div>
+        </div>
+        <div class="orbit-ring ring2">
+            <div class="satellite sat2"></div>
+        </div>
+    </div>
+
+    <!-- Blinking Beacons -->
+    <div class="beacon beacon1"></div>
+    <div class="beacon beacon2"></div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h1 class="greeting" id="greeting">Welcome, Cadet!</h1>
+        </div>
+
+        <!-- Story Section -->
+        <div class="story-section">
+            <div class="alert-header">
+                <i class="fas fa-exclamation-triangle alert-icon"></i>
+                CRITICAL SYSTEM ALERT
+            </div>
+
+            <p class="story-text">
+                The <span class="highlight">StarCore AI</span> is under attack by a multiverse anomaly.
+                Critical systems across six galactic sectors are failing, and reality itself is beginning to unravel.
+            </p>
+
+            <p class="story-text">
+                Our quantum defense matrices are <span class="danger">compromising</span>, and we have detected
+                viral code infiltration in the core algorithms. Without immediate intervention,
+                <span class="danger">cascade system failure</span> will occur within the next 72 standard hours.
+            </p>
+
+            <p class="story-text">
+                You have been selected as one of the galaxy's most promising code guardians.
+                <span class="highlight">Your mission is to stabilize critical modules before total meltdown.</span>
+            </p>
+        </div>
+
+        <!-- Event Overview Section -->
+        <div class="instructions-section">
+            <div class="instructions-header">
+                <i class="fas fa-bullhorn"></i>
+                Event Overview – ACM Spardha
+            </div>
+
+            <ul class="mission-list">
+                <li class="mission-item" style="--item-index: 0">
+                    <i class="fas fa-university mission-icon"></i>
+                    <div class="mission-text">
+                        <div class="mission-detail">Organized by</div>
+                        <div class="mission-description">VVIT Guntur ACM Student Chapter</div>
+                    </div>
+                </li>
+
+                <li class="mission-item" style="--item-index: 1">
+                    <i class="fas fa-bullseye mission-icon"></i>
+                    <div class="mission-text">
+                        <div class="mission-detail">Purpose</div>
+                        <div class="mission-description">To provide a platform for students to showcase and develop
+                            their technical skills</div>
+                    </div>
+                </li>
+
+                <li class="mission-item" style="--item-index: 2">
+                    <i class="fas fa-cogs mission-icon"></i>
+                    <div class="mission-text">
+                        <div class="mission-detail">Events</div>
+                        <div class="mission-description">Includes a range of technical competitions tailored to test and
+                            enhance student capabilities</div>
+                    </div>
+                </li>
+
+                <li class="mission-item" style="--item-index: 3">
+                    <i class="fas fa-clock mission-icon"></i>
+                    <div class="mission-text">
+                        <div class="mission-detail">Duration</div>
+                        <div class="mission-description">Usually spans two days and is held annually in July</div>
+                    </div>
+                </li>
+
+                <li class="mission-item" style="--item-index: 4">
+                    <i class="fas fa-globe mission-icon"></i>
+                    <div class="mission-text">
+                        <div class="mission-detail">National Reach</div>
+                        <div class="mission-description">Attracts participants from engineering colleges across the
+                            country</div>
+                    </div>
+                </li>
+
+                <li class="mission-item" style="--item-index: 5">
+                    <i class="fas fa-users mission-icon"></i>
+                    <div class="mission-text">
+                        <div class="mission-detail">ACM Connection</div>
+                        <div class="mission-description">Organized under the umbrella of the Association for Computing
+                            Machinery (ACM)</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Participant Registration Section -->
+        <div class="instructions-section">
+            <div class="instructions-header">
+                <i class="fas fa-user-plus"></i>
+                Mission Registration Required
+            </div>
+
+            <div class="registration-content">
+                <p class="story-text" style="text-align: center; margin-bottom: 2rem;">
+                    Before proceeding to your mission, all galactic cadets must register their details
+                    in the <span class="highlight">StarCore Database</span>. Complete your registration to unlock access
+                    to the coding challenges.
+                </p>
+
+                <!-- Google Form Embed -->
+                <div class="form-container">
+                    <iframe src="https://forms.gle/t5D3heiEZxjdpBuH8"
+                        width="100%" height="600" frameborder="0" marginheight="0" marginwidth="0"
+                        class="registration-form">
+                        Loading registration form...
+                    </iframe>
+                </div>
+
+                <div class="form-note">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Complete the form above to receive your mission access codes and event updates.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Next Button Section -->
+        <div class="button-section">
+            <button id="launchButton" class="launch-button">
+                <i class="fas fa-rocket"></i>
+                Prepare for Launch
+            </button>
+
+            <div class="loading" id="loading">
+                <div class="loading-spinner"></div>
+                Establishing connection to StarCore AI...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get stored codename and display personalized greeting
+        function displayPersonalizedGreeting() {
+            const codename = localStorage.getItem('galacticCodename') || 'Cadet';
+            const greetingElement = document.getElementById('greeting');
+            const greetingText = `Welcome, ${codename}!`;
+
+            greetingElement.textContent = greetingText;
+            greetingElement.style.width = greetingText.length + 'ch';
+        }
+
+        // Create parallax star layers
+        function createParallaxStars() {
+            const layers = [
+                { id: 'starLayer1', count: 50, size: '1px', opacity: '0.8' },
+                { id: 'starLayer2', count: 30, size: '2px', opacity: '0.6' },
+                { id: 'starLayer3', count: 20, size: '3px', opacity: '0.4' }
+            ];
+
+            layers.forEach(layer => {
+                const container = document.getElementById(layer.id);
+                for (let i = 0; i < layer.count; i++) {
+                    const star = document.createElement('div');
+                    star.style.cssText = `
+                        position: absolute;
+                        width: ${layer.size};
+                        height: ${layer.size};
+                        background: white;
+                        border-radius: 50%;
+                        left: ${Math.random() * 120}%;
+                        top: ${Math.random() * 100}%;
+                        opacity: ${layer.opacity};
+                        animation: twinkle ${Math.random() * 3 + 2}s ease-in-out infinite alternate;
+                    `;
+                    container.appendChild(star);
+                }
+            });
+        }
+
+        // Create twinkling animation
+        const twinkleStyle = document.createElement('style');
+        twinkleStyle.textContent = `
+            @keyframes twinkle {
+                0% { opacity: 0.3; transform: scale(1); }
+                100% { opacity: 1; transform: scale(1.2); }
+            }
+        `;
+        document.head.appendChild(twinkleStyle);
+
+        // Handle launch button click
+        function setupLaunchButton() {
+            const button = document.getElementById('launchButton');
+            const loading = document.getElementById('loading');
+
+            button.addEventListener('click', function () {
+                // Show loading animation
+                loading.style.display = 'block';
+                button.disabled = true;
+                button.style.opacity = '0.7';
+
+                // Add transition effect
+                document.body.style.transition = 'opacity 1.5s ease-out';
+
+                setTimeout(() => {
+                    document.body.style.opacity = '0';
+                    setTimeout(() => {
+                        window.location.href = 'page3.html';
+                    }, 750);
+                }, 2000);
+            });
+        }
+
+        // Add mission item animations with staggered delays
+        function animateMissionItems() {
+            const items = document.querySelectorAll('.mission-item');
+            items.forEach((item, index) => {
+                item.style.animationDelay = `${1.5 + index * 0.3}s`;
+            });
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', function () {
+            displayPersonalizedGreeting();
+            createParallaxStars();
+            setupLaunchButton();
+            animateMissionItems();
+
+            // Remove typing cursor after animation
+            setTimeout(() => {
+                const greeting = document.getElementById('greeting');
+                greeting.style.borderRight = 'none';
+            }, 4000);
+        });
+
+        // Add subtle mouse parallax effect
+        document.addEventListener('mousemove', function (e) {
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+
+            document.querySelectorAll('.star-layer').forEach((layer, index) => {
+                const speed = (index + 1) * 10;
+                const x = (mouseX - 0.5) * speed;
+                const y = (mouseY - 0.5) * speed;
+                layer.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+    </script>
+</body>
+
+</html>
